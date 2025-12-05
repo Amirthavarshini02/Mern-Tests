@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Job Application</title>
+</head>
+<body>
+  <h2>Job Application Form</h2>
+  <form id="jobForm">
+    <input type="text" id="name" placeholder="Full Name" required><br>
+    <input type="text" id="position" placeholder="Position" required><br>
+    <input type="number" id="experience" placeholder="Experience (years)" required><br>
+    <input type="url" id="resume" placeholder="Resume URL" required><br>
+    <textarea id="cover" placeholder="Cover Letter" required></textarea><br>
+    <button type="submit">Submit</button>
+    <p id="msg"></p>
+  </form>
+
+  <script>
+    const form = document.getElementById('jobForm');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const cover = document.getElementById('cover').value.trim();
+      const msg = document.getElementById('msg');
+
+      if (!/^[A-Za-z\s]+$/.test(name)) {
+        msg.textContent = "Name must contain only letters and spaces.";
+      } else if (cover.length < 50) {
+        msg.textContent = "Cover letter must be at least 50 characters.";
+      } else {
+        msg.textContent = "Application submitted successfully!";
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
